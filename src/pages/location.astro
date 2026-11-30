@@ -5,6 +5,7 @@ import CtaBand from '../components/CtaBand.astro';
 import { SITE } from '../site';
 const title = 'Location and Getting There: Amani, Muheza, Tanga';
 const description = 'How to reach Nilo Forest Lodge in the East Usambara Mountains: 4×4 transfer from Muheza (about 1 h 45 min, USD 150) or Tanga, connections from Arusha, Dar es Salaam and Zanzibar. Map, coordinates and seasonal advice.';
+const mapLink = `https://www.google.com/maps?q=${SITE.lat},${SITE.lng}`;
 const mapSrc = `https://maps.google.com/maps?q=${SITE.lat},${SITE.lng}&hl=en&z=13&t=k&output=embed`;
 ---
 <Base title={title} description={description}>
@@ -25,8 +26,14 @@ const mapSrc = `https://maps.google.com/maps?q=${SITE.lat},${SITE.lng}&hl=en&z=1
         <p>The lodge is open all year, including the long rains. In the wettest months the access track becomes more demanding and a 4×4 with an experienced driver is essential; we advise on conditions when you book.</p>
         <p class="note">GPS: {SITE.lat}, {SITE.lng} · Altitude 1,050 m</p>
       </div>
-      <div class="map">
-        <iframe src={mapSrc} title="Map showing the location of Nilo Forest Lodge in the East Usambara Mountains" width="100%" height="100%" style="border:0;border-radius:6px" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="map-col">
+        <div class="map" data-src={mapSrc} data-title="Map showing the location of Nilo Forest Lodge in the East Usambara Mountains">
+          <div class="map-consent">
+            <p>Map provided by Google. Loading it sends your IP address to Google.</p>
+            <button type="button" class="btn" hidden>Show map</button>
+          </div>
+        </div>
+        <p class="note map-link"><a href={mapLink} rel="noopener">Open in Google Maps</a></p>
       </div>
     </div>
   </section>
@@ -44,4 +51,25 @@ const mapSrc = `https://maps.google.com/maps?q=${SITE.lat},${SITE.lng}&hl=en&z=1
 
   <CtaBand title="Let us plan the transfer" text="Tell us where you are coming from and we will propose the transfer and any overnight stops." />
 </Base>
-<style>.map { min-height: 420px; }</style>
+<style>
+  .map-col { display: flex; flex-direction: column; }
+  .map { position: relative; flex: 1; min-height: 420px; border-radius: 6px; overflow: hidden; background: var(--white); border: 1px solid #E9E3D6; display: flex; align-items: center; justify-content: center; }
+  .map-consent { text-align: center; padding: 1.5rem; max-width: 22rem; }
+  .map :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .map-link { margin: .6rem 0 0; }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('.map[data-src]').forEach((box) => {
+    const btn = box.querySelector<HTMLButtonElement>('button');
+    if (!btn) return;
+    btn.hidden = false;
+    btn.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = box.dataset.src!;
+      f.title = box.dataset.title ?? 'Map';
+      f.allowFullscreen = true;
+      f.referrerPolicy = 'no-referrer-when-downgrade';
+      box.replaceChildren(f);
+    });
+  });
+</script>
