@@ -9,8 +9,8 @@ export const SITE = {
   tagline: 'A private forest house on the edge of the Nilo Nature Forest Reserve, East Usambara Mountains, Tanzania',
   lat: -5.0046989,
   lng: 38.6296349,
-  operator: 'Tanzagate Ltd',
-  operatorAddress: 'Tanzania',
+  operator: 'Tanzagate Limited',
+  operatorAddress: 'P.O. Box 2531, Arusha, Tanzania',
 };
 
 export const NAV = [
