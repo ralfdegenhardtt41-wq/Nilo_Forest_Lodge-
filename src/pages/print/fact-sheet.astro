@@ -1,0 +1,158 @@
+---
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/playfair-display/400.css';
+import '@fontsource/playfair-display/600.css';
+import '../../styles/global.css';
+import { Image } from 'astro:assets';
+import hero from '../../assets/images/hero_v2.jpg';
+import { SITE } from '../../site';
+import { RATES, TRANSFER_USD, CRUISER_USD } from '../../data/rates';
+const units = [RATES.main, RATES.annex];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Fact sheet | {SITE.name}</title>
+  </head>
+  <body>
+    <article class="sheet">
+      <header class="head">
+        <img src="/logo-tag.svg" alt="" width="35" height="60" />
+        <div>
+          <p class="eyebrow">Fact sheet · East Usambara Mountains · Tanzania</p>
+          <h1>{SITE.name}</h1>
+          <p class="tag">{SITE.tagline}</p>
+        </div>
+      </header>
+      <Image src={hero} alt="View from the terrace of Nilo Forest Lodge over the forested valley of the East Usambara Mountains" width={1600} format="jpeg" quality={80} loading="eager" class="banner" />
+
+      <div class="cols">
+        <section>
+          <h2>Location and access</h2>
+          <ul>
+            <li>Kazita, Misalai, Amani area, Muheza District, Tanga Region, Tanzania</li>
+            <li>Directly on the boundary of the Nilo Nature Forest Reserve</li>
+            <li>GPS {SITE.lat}, {SITE.lng} · Altitude 1,050 m</li>
+            <li>About 1 h 45 min from Muheza on an unpaved track, 4×4</li>
+            <li>Transfer Muheza to lodge with driver: USD {TRANSFER_USD} per vehicle</li>
+            <li>Approximate driving times: around 2.5 hours from Tanga, around 6 hours from Dar es Salaam, 6 to 7 hours from Arusha</li>
+            <li>Tanga airport has scheduled flights to Zanzibar</li>
+            <li>Open all year, including the long rains; 4×4 with an experienced driver essential in the wettest months</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Units and occupancy</h2>
+          <ul>
+            <li><strong>Main house, 90 m², max. {RATES.main.maxGuests} guests.</strong> King-size bedroom, living room with sofa bed for two, kitchen, open-air bathroom facing the forest, terrace of around 50 m², partly covered</li>
+            <li><strong>Annex, 15 m², max. {RATES.annex.maxGuests} guests.</strong> Separate building with double bed and private terrace of around 16 m²</li>
+            <li>Garden with pavilion, pond and fire pit</li>
+            <li>Six guests in total; private house for exclusive use, no other guests</li>
+            <li>Electricity from the grid with solar backup, internet</li>
+          </ul>
+        </section>
+      </div>
+
+      <section>
+        <h2>Public guest rates</h2>
+        <p class="small">House rates in USD per night, valid year-round, for exclusive use of each unit. Rates are per house, not per person.</p>
+        <div class="cols">
+          {units.map((u) => (
+            <table>
+              <thead><tr><th>{u.label} · guests</th><th>Bed &amp; breakfast</th><th>Half board</th><th>Full board</th></tr></thead>
+              <tbody>{u.rows.map((r) => <tr><td>{r[0]}</td><td>USD {r[1]}</td><td>USD {r[2]}</td><td>USD {r[3]}</td></tr>)}</tbody>
+            </table>
+          ))}
+        </div>
+        <p class="small">Residents of Tanzania: 50% off with ID or residence permit at check-in, direct bookings only. Child rates on request. <strong>Trade net rates on request.</strong></p>
+      </section>
+      <footer class="foot">{SITE.name} · {SITE.url.replace('https://', '')} · 1 / 2</footer>
+    </article>
+
+    <article class="sheet">
+      <div class="cols">
+        <section>
+          <h2>Services</h2>
+          <ul>
+            <li>Bed and breakfast, half board or full board</li>
+            <li>Meals prepared by lodge staff from local produce and the farm's own spices</li>
+            <li>Water and soft drinks included; alcohol on request</li>
+            <li>Early breakfasts and packed lunches on request</li>
+            <li>Lodge manager on site</li>
+            <li>TFS guides and transfers arranged by the lodge</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Activities</h2>
+          <ul>
+            <li>Guided walks in the Nilo Nature Forest Reserve with a licensed Tanzania Forest Services (TFS) guide, half day or full day</li>
+            <li>Night walks for amphibians, reptiles and chameleons</li>
+            <li>Birding; specialist birding guide from Amani bookable</li>
+            <li>Spice farm on the property: cardamom, black pepper, vanilla, cloves, cinnamon</li>
+            <li>Day trip to Amani Nature Reserve</li>
+            <li>Land Cruiser with driver: USD {CRUISER_USD} per day</li>
+          </ul>
+          <p class="small">Wildlife sightings can never be guaranteed. Guide fees and reserve entry are confirmed with the booking.</p>
+        </section>
+      </div>
+
+      <section>
+        <h2>Programmes for tour operators</h2>
+        <div class="cols three">
+          <div class="box"><h3>Usambara Interlude · 2 nights</h3><p>A quiet forest module between the northern circuit and Zanzibar, or between Dar es Salaam and the coast. Tanga airport connects to Zanzibar.</p></div>
+          <div class="box"><h3>Forest &amp; Farm · 3 nights</h3><p>Guided forest walks, a night walk, the spice farm and a day at Amani Nature Reserve. Suited to FIT clients with an interest in nature and culture.</p></div>
+          <div class="box"><h3>Nilo Birding Week · 6 nights</h3><p>For birding and natural history operators: Nilo, Amani and the habitats around the lodge with a specialist guide. Small groups only.</p></div>
+        </div>
+        <p>The whole property can also be sold as an exclusive house for one party of up to six guests.</p>
+      </section>
+
+      <div class="cols">
+        <section>
+          <h2>Working with us</h2>
+          <ul>
+            <li><strong>Trade net rates on request</strong>, together with cancellation terms, child policy and release periods</li>
+            <li>Complimentary inspection stay for product managers; travel to the lodge at your own cost</li>
+            <li>Image gallery with usage rights for catalogues and websites on request</li>
+            <li>Reservations handled from Switzerland with 24-hour response</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Contact</h2>
+          <p><strong>Reservations (Switzerland)</strong><br />Ralf Degenhardt<br />{SITE.email}<br />Tel {SITE.phone}<br />{SITE.url.replace('https://', '')}</p>
+          <p class="small">{SITE.name} is operated by {SITE.operator}, {SITE.operatorAddress}.</p>
+        </section>
+      </div>
+      <footer class="foot">{SITE.name} · {SITE.url.replace('https://', '')} · 2 / 2</footer>
+    </article>
+  </body>
+</html>
+<style>
+  @page { size: A4; margin: 0; }
+  body { background: #ddd; font-size: 9.6pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet { position: relative; width: 210mm; height: 297mm; margin: 8mm auto; padding: 14mm 16mm 16mm; background: var(--cream); overflow: hidden; break-after: page; }
+  .head { display: flex; gap: 6mm; align-items: center; margin-bottom: 6mm; }
+  .head img { height: 22mm; width: auto; }
+  .eyebrow { font-size: 7.5pt; margin-bottom: 1.5mm; }
+  h1 { font-size: 24pt; margin: 0 0 1mm; }
+  .tag { margin: 0; color: var(--muted); }
+  .sheet :global(.banner) { width: 100%; height: 46mm; object-fit: cover; object-position: 50% 12%; border-radius: 2mm; margin-bottom: 6mm; }
+  h2 { font-size: 13pt; margin: 0 0 2mm; padding-bottom: 1mm; border-bottom: 1px solid var(--sand); }
+  h3 { font-size: 9.6pt; margin: 0 0 1mm; white-space: nowrap; }
+  section { margin-bottom: 6mm; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 8mm; align-items: start; }
+  .cols.three { grid-template-columns: 1fr 1fr 1fr; gap: 4mm; margin-bottom: 3mm; align-items: stretch; }
+  ul { margin: 0; padding-left: 4mm; }
+  li { margin-bottom: 1.2mm; }
+  p { margin: 0 0 2mm; }
+  .small { font-size: 8.5pt; color: var(--muted); }
+  table { border-collapse: collapse; width: 100%; margin: 1mm 0 3mm; font-size: 8.8pt; }
+  th, td { text-align: left; white-space: nowrap; padding: 1.4mm 1mm; border-bottom: 1px solid #E3DCCD; }
+  th { color: var(--green); font-weight: 600; font-size: 7.8pt; }
+  .box { background: var(--white); border: 1px solid #E9E3D6; border-radius: 2mm; padding: 3.5mm; }
+  .box p { margin: 0; }
+  .foot { position: absolute; left: 16mm; right: 16mm; bottom: 8mm; font-size: 7.5pt; color: var(--muted); border-top: 1px solid #E3DCCD; padding-top: 2mm; }
+  @media print { body { background: none; } .sheet { margin: 0; } }
+</style>
