@@ -1,7 +1,7 @@
 export const SITE = {
   name: 'Nilo Forest Lodge',
   url: 'https://www.niloforestlodge.com',
-  email: 'ralf@niloforest.com',
+  email: 'ralf@niloforestlodge.com',
   phone: '+41 77 280 92 44',
   phoneHref: 'tel:+41772809244',
   role: 'Owner · Reservations (Switzerland)',
