@@ -7,7 +7,7 @@ const { images, id } = Astro.props;
   <div class="track" tabindex="0" aria-label="Image gallery, scroll horizontally">
     {images.map((img, i) => (
       <figure>
-        <Image src={img.src} alt={img.alt} width={1200} widths={[480, 800, 1200]} sizes="(max-width: 700px) 100vw, 800px" format="webp" quality={78} loading={i === 0 ? 'eager' : 'lazy'} />
+        <Image src={img.src} alt={img.alt} width={1200} widths={[480, 800, 1200]} sizes="(max-width: 700px) 100vw, 800px" format="webp" quality={70} loading={i === 0 ? 'eager' : 'lazy'} />
       </figure>
     ))}
   </div>

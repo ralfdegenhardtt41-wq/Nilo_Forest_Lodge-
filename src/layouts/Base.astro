@@ -34,11 +34,11 @@ const baseSchema = {
   telephone: SITE.phone,
   description: SITE.tagline,
   image: ogUrl,
-  priceRange: 'USD',
+  priceRange: 'USD 60–280',
   currenciesAccepted: 'USD',
   address: {
     '@type': 'PostalAddress',
-    addressLocality: 'Amani, Muheza District',
+    addressLocality: 'Kazita, Misalai, Amani area, Muheza District',
     addressRegion: 'Tanga Region',
     addressCountry: 'TZ',
   },
@@ -67,6 +67,7 @@ const schemas = [baseSchema, ...(schema ? (Array.isArray(schema) ? schema : [sch
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.name} />
