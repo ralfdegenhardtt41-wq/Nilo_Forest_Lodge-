@@ -6,7 +6,7 @@ export const SITE = {
   phoneHref: 'tel:+255701535637',
   whatsappHref: 'https://wa.me/255701535637',
   role: 'Reservations (Tanzania)',
-  altitude: 1050,
+  altitude: 1130,
   tagline: 'A private forest house on the edge of the Nilo Nature Forest Reserve, East Usambara Mountains, Tanzania',
   lat: -5.0046989,
   lng: 38.6296349,
