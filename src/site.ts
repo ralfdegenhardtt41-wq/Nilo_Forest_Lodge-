@@ -10,6 +10,7 @@ export const SITE = {
   tagline: 'A private forest house on the edge of the Nilo Nature Forest Reserve, East Usambara Mountains, Tanzania',
   lat: -5.0046989,
   lng: 38.6296349,
+  mapsHref: 'https://www.google.com/maps/search/?api=1&query=-5.0046989,38.6296349',
   operator: 'Tanzagate Ltd',
   operatorAddress: 'Tanzania',
 };

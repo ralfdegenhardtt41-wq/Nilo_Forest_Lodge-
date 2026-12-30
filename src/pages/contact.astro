@@ -24,7 +24,7 @@ const body = encodeURIComponent('Hello,\n\nI would like to enquire about Nilo Fo
       <div>
         <h2>The lodge</h2>
         <p>Nilo Forest Lodge<br />Kazita, Misalai, Amani area<br />Muheza District, Tanga Region<br />Tanzania</p>
-        <p class="note">GPS {SITE.lat}, {SITE.lng} · Altitude 1,050 m<br />Lodge manager on site: Saidi</p>
+        <p class="note">GPS <a href={SITE.mapsHref} target="_blank" rel="noopener">{SITE.lat}, {SITE.lng}</a> · Altitude 1,050 m<br /><a href={SITE.mapsHref} target="_blank" rel="noopener">Open in Google Maps</a><br />Lodge manager on site: Saidi</p>
         <h3 style="margin-top:2rem">Operator</h3>
         <p>{SITE.operator}, {SITE.operatorAddress}</p>
       </div>
