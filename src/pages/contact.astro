@@ -3,12 +3,12 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import { SITE } from '../site';
 const title = 'Contact and Enquiries';
-const description = 'Enquire about availability and rates at Nilo Forest Lodge, East Usambara Mountains, Tanzania. Email godfrey@niloforestlodge.com, call or WhatsApp +255 701 535 637. Reservations handled from Switzerland, rates in USD.';
+const description = 'Enquire about availability and rates at Nilo Forest Lodge, East Usambara Mountains, Tanzania. Email godfrey@niloforestlodge.com, call or WhatsApp +255 701 535 637. Rates in USD.';
 const subject = encodeURIComponent('Enquiry Nilo Forest Lodge: dates and rates');
 const body = encodeURIComponent('Hello,\n\nI would like to enquire about Nilo Forest Lodge.\n\nTravel dates:\nNumber of guests:\nInterests (forest walks, birding, farm, Amani):\nArriving from:\nPhone number (WhatsApp if possible):\n\nThank you.');
 ---
 <Base title={title} description={description}>
-  <PageHero title="Contact" lead="Enquiries for rates and availability are answered from Switzerland within 24 hours. All rates are quoted in USD." crumbs={[{ href: '/contact/', label: 'Contact' }]} />
+  <PageHero title="Contact" lead="Enquiries for rates and availability are answered within 24 hours. All rates are quoted in USD." crumbs={[{ href: '/contact/', label: 'Contact' }]} />
 
   <section class="section">
     <div class="wrap grid cols-2">
@@ -26,7 +26,7 @@ const body = encodeURIComponent('Hello,\n\nI would like to enquire about Nilo Fo
         <p>Nilo Forest Lodge<br />Kazita, Misalai, Amani area<br />Muheza District, Tanga Region<br />Tanzania</p>
         <p class="note">GPS {SITE.lat}, {SITE.lng} · Altitude 1,050 m<br />Lodge manager on site: Saidi</p>
         <h3 style="margin-top:2rem">Operator</h3>
-        <p>{SITE.operator}, {SITE.operatorAddress}<br />Reservations: {SITE.role}</p>
+        <p>{SITE.operator}, {SITE.operatorAddress}</p>
         <p class="note">The lodge is a private business. The conservation charity Friends of Nilo Forest is separate: <a href="https://niloforest.com" rel="noopener">niloforest.com</a>.</p>
       </div>
     </div>
